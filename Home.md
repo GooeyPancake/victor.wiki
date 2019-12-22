@@ -6,3 +6,8 @@ Note:
 Needs:
 - We need someone to edit the wiki for cohesiveness and correctness.
 - Some help gathering information that has been distributed from the Google Groups, Discord, etc into the wiki
+
+- Investigation into [[aboot|aboot analysis]]
+- [[Archives|archives]] of files, OTA, tgz’s etc, Decompilations (?)
+- What have been done for [[exploits]]
+- Physical modifications (you probably don’t want to do this.)
