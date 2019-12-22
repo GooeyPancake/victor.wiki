@@ -9,7 +9,7 @@ Needs:
 
 # Table of contents
 - The objective, and Why an unlocked aboot or signing key is necessary
-- Investigation into [[aboot|aboot analysis]]
+- Investigation into [[aboot]]
 - [[Archives|archives]] of files, OTA, tgz’s etc, Decompilations (?)
 - What have been done for [[exploits]]
 - Emulating Vector's firmware and software [[emulation]]
