@@ -7,12 +7,13 @@ Needs:
 - We need someone to edit the wiki for cohesiveness and correctness.
 - Some help gathering information that has been distributed from the Google Groups, Discord, etc into the wiki
 
-Table of contents
+# Table of contents
 - The objective, and Why an unlocked aboot or signing key is necessary
 - Investigation into [[aboot|aboot analysis]]
 - [[Archives|archives]] of files, OTA, tgz’s etc, Decompilations (?)
 - What have been done for [[exploits]]
-- Physical modifications (you probably don’t want to do this.)
+- Emulating Vector's firmware and software [[emulation]]
+- Physical modifications (you probably want to NOT do this.)
 
 ## The objective
 Vector's official servers will eventually go away.
