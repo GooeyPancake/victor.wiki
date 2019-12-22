@@ -13,7 +13,7 @@ Needs:
 - [[Archives|archives]] of files, OTA, tgz’s etc, Decompilations (?)
 - What have been done for [[exploits]]
 - Emulating Vector's firmware and software [[emulation]]
-- Physical modifications (you probably want to NOT do this.)
+- [[Physical modifications|physical modifications]] (you probably want to NOT do this.)
 
 ## The objective
 Vector's official servers will eventually go away.
