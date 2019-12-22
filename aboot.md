@@ -22,7 +22,7 @@ The decompile code matches key areas of the aboot.c in the OStarball.  This prov
 - reading device fastboot/unlock flags
 - fastboot
 
-#### reading device fastboot/unlock flags 
+### reading device fastboot/unlock flags 
 `aboot_init()` in aurora’s repository calls two procedures to read the unlock & fastboot flags:
 
 ```c
@@ -52,9 +52,10 @@ void aboot_init(const struct app_descriptor *app)
 
 The missing calls to `read_device_info()`, `read_allow_oem_unlock()`, and the added defaults for `device` matches the decompiled aboot.
 
+### Other Possibilities to unlock aboot
 Melanie_T has proposed that there may be a path to unlock aboot via RPMB (not to be confused with RPM); this requires an analysis of TZ, extraction of shared keys and unlocking a shared key that is used to encrypt information in RPMB.
 
-#### fastboot
+### fastboot
 From CyrilPeponent:
 DISABLE_FASTBOOT_CMDS is set to 1 in their target build of USER_BUILD:
 `opensource-1.6/poky/meta-qti-bsp/conf/distro/msm-user.conf` contains `USER_BUILD=1`
@@ -93,7 +94,81 @@ fastboot_publish("battery-soc-ok", (const char *) battery_soc_ok);
 
 These match the strings and tables found in the decompiled aboot.c; no other fastboot commands were observed in the decompiled code.  Note: `is_secure_boot_enable()` is in `./bootable/bootloader/lk/platform/msm_shared/scm.c` It checks the boot fuses burned in the processor
 
-#### Boot fuses
+
+#### Reason for reboot flag as a method to get into fastboot
+{Status: this section doesn't let anyone bypass verification.. so it's a dead end}
+
+aboot also checks reason reason for reboot to decide to go into fastboot:
+
+```c
+#if USE_PON_REBOOT_REG
+	reboot_mode = check_hard_reboot_mode();
+#else
+	reboot_mode = check_reboot_mode();
+#endif
+	if (reboot_mode == RECOVERY_MODE)
+	{
+		boot_into_recovery = 1;
+	}
+	else if(reboot_mode == FASTBOOT_MODE)
+	{
+		boot_into_fastboot = true;
+	}
+	else if(reboot_mode == ALARM_BOOT)
+	{
+		boot_reason_alarm = true;
+	}
+```
+
+The use of the hard reboot  is of the reboot module which was enabled:
+```sh
+#Enable the external reboot functions
+ENABLE_REBOOT_MODULE := 1
+#Use PON register for reboot reason
+USE_PON_REBOOT_REG
+```
+
+
+The reason codes are   https://source.android.com/devices/bootloader/boot-reason
+```c
+enum reboot_mode {
+REBOOT_COLD = 0,
+REBOOT_WARM,
+REBOOT_HARD,
+REBOOT_SOFT,
+REBOOT_GPIO,
+};
+```
+
+The `check_hard_reboot_mode()` comes down to checking a register that persists across resets:
+```c
+#define PON_SOFT_RB_SPARE (0x88f)
+unsigned check_hard_reboot_mode(void)
+{
+    uint8_t hard_restart_reason = 0;
+    
+    /* Read reboot reason and scrub it
+     * Bit-2 to bit-7 of SOFT_RB_SPARE for hard reset reason
+     */
+    hard_restart_reason = REG_READ(PON_SOFT_RB_SPARE);
+    REG_WRITE(PON_SOFT_RB_SPARE, hard_restart_reason & 0x03);
+    
+    /* Extract the bits 2 to 7 and return */
+//    return (hard_restart_reason & 0xFC) >> 2;
+    return (hard_restart_reason << 0x16) >> 0x18;
+}
+```
+
+From ADB (and possibly a root the command line?), this can be set using the android property `sys.powerctl`
+
+It might be possible to use EDL/QDL/Sahara protocol in the primary and secondary bootloader to issue a command to write 4 bytes to PON_SOFT_RB_SPARE... this would let aboot into fastboot mode (which is useless, per above)
+https://alephsecurity.com/vulns/aleph-2017028  makes it seem like this would be
+
+```xml
+<poke address64="ADDR" SizeInBytes="4" value="2"/>
+```
+
+### Boot fuses
 The following are the possible boot fuses, and their bit indices.  Their meaning (for now) can be inferred from their name:
 
 ```c
