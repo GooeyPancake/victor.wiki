@@ -2,6 +2,8 @@
 
 Note:
 - The info at the top of the Google Groups Project Victor is extensive, but can't be edited in general.  Some info out of date; some more info has been found since, etc
+- This is mostly for anyone to edit with the "unstable" info as it is developed
+- For stable info see: https://www.project-victor.org/
 
 Needs:
 - We need someone to edit the wiki for cohesiveness and correctness.
