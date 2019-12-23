@@ -18,6 +18,8 @@ Needs:
 - [[Physical modifications|physical modifications]] (you probably want to NOT do this.)
 
 ## The objective
+The about section of https://www.project-victor.org/ as the official, longer explanation.  This is simply a synopsis/rephrasing for those who haven't read it already, and to answer a couple of frequent questions:
+
 Vector's official servers will eventually go away.
 To preserve Vector's functionality (esp the voice-related functionality), we need (1) to enable Vector to use our own custom servers, and (2) build those servers.
 
