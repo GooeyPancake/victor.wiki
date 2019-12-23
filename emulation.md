@@ -17,6 +17,7 @@ you can use apq8009-robot-sysfs.img directly (-append " ... root=/dev/mmcblk0")
 ## Command line
 Marcio Ota's qemu command:
 
+```sh
 qemu-system-arm.exe" \
 	-machine vexpress-a9 -cpu cortex-a7 -smp 4,sockets=1,cores=4,threads=1 \
 	-m 512M \
@@ -33,3 +34,4 @@ qemu-system-arm.exe" \
 	-initrd apq8009-robot-boot.img-ramdisk.gz \
 	-dtb vexpress-v2p-ca9.dtb \
 	-append "anki.dev noinitrd ro androidboot.hardware=qcom ehci-hcd.park=3 lpm_levels.sleep_disabled=1 rootwait androidboot.bootdevice=7824900.sdhci mem=511M root=/dev/mmcblk0p1"
+```
