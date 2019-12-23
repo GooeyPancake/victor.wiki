@@ -31,7 +31,7 @@ It isn't as simple as changing the init scripts to not check the filesystem sign
 To wrap up, we will need:
 * The signing key (qti.key) to sign our own new versions of file system, or [[boot.img]] or [[aboot]], OR
 * A method to unlock [[aboot]]: to disable its checks of the [[boot.img]], OR
-* A developer aboot AND a method to get it to think that it is a developer Vector (e.g., change the chip serial number -- likely part of the IC, and not modifiable.).  (Note: we have a developer [[boot.img]] that requires the 'anki.dev' command line flag in order to boot),   OR
+* A developer aboot AND a method to get it to think that it is a developer Vector (e.g., change the chip serial number -- likely part of the IC, and not modifiable by itself, but maybe it's spoofable).  (Note: we have a developer [[boot.img]] that requires the 'anki.dev' command line flag in order to boot),   OR
 * A [[boot.img]] that does not check 'anki.dev' AND does not check dm-verity, OR
 * ...?
 
