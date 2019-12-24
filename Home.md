@@ -18,13 +18,13 @@ Needs:
 - [[Physical modifications|physical modifications]] (you probably want to NOT do this.)
 
 ## The objective
-The about section of https://www.project-victor.org/ as the official, longer explanation.  This is simply a synopsis/rephrasing for those who haven't read it already, and to answer a couple of frequent questions:
+The about section of https://www.project-victor.org/ has the official, longer explanation.  This is simply a synopsis/rephrasing for those who haven't read it already, and to answer a couple of frequent questions:
 
 Vector's official servers will eventually go away.
 To preserve Vector's functionality (esp the voice-related functionality), we need (1) to enable Vector to use our own custom servers, and (2) build those servers.
 
 We can not simply spoof Anki's servers; Vector checks the certificates used with the servers.
-In order for Vector to use customer servers the URL links inside of Vector must be changed.  But we can't do that first.  Vector's filesystem is protected against modification via signatures (mostly using dm-verity), and we don't have the signing key. Vector's init scripts check for changes to the filesytem with this signature, and will prevent use of the modified filesystem.  
+In order for Vector to use customer servers the URL links inside of Vector must be changed.  But we can't do that first.  Vector's filesystem is protected against modification via signatures (mostly using dm-verity), and we don't have the signing key. Vector's init scripts check for changes to the filesystem with this signature, and will prevent use of the modified filesystem.  
 
 It isn't as simple as changing the init scripts to not check the filesystem signature either.  The command line in the [[boot.img]] specifies checking the filesystem signatures.  But [[boot.img]] is signed, and checked by [[aboot]].  Changing the command line by itself will not work: [[aboot]] will detect the modified [[boot.img]] and not load it.
 
