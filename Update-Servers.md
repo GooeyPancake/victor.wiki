@@ -1,4 +1,5 @@
 # URL's for over-the-air update servers
+Credit: almost all of this information is from @Wire
 
 note: all of the URLs are appended with on of the following file names to get an update:
 |File name   | Description |
@@ -6,7 +7,7 @@ note: all of the URLs are appended with on of the following file names to get an
 |`latest.ota`|Usually maps to the most recent version in that branch|
 |`lkg.ota`   |The last known good version in the branch.  (only in the development branches?)|
 |_version_`.ota`|The software for the given version.  The version number is often dotted numbers like #.##.#### |
-|_version_`d.ota`|The software for the given developer version.  The version number is often dotted numbers like #.##.#### |
+
 
 
 ## Servers for production updates
@@ -15,7 +16,6 @@ Where Vector checks the following server(s) for over the air updates:
 | Server | Description |
 |--------|-------------|
 |http://ota.global.anki-services.com/vic/prod/full/ |  This is for the production software updates |
-|http://ota-cdn.anki.com/vic/unlock/werih2382df23ij/full/ | This is for the production software updates |
 |https://ota-cdn.anki.com/vic/prod/full/ |  This is for the production software updates |
 
 ## Pre-release production software:
@@ -34,8 +34,9 @@ This software will not work on production robots.  It will work only on develope
 |--------|-------------|
 |https://ota-cdn.anki.com/vic/dev/werih2382df23ij/full/ | Software that is for developer robots |
 |http://ota.global.anki-dev-services.com/vic/master/lo8awreh23498sf/full/| Software that is for developer robots |
-|http://ota.global.anki-dev-services.com/vic/master-dev/lo8awreh23498sf/full/| Software that is for developer robots |
 |http://ota.global.anki-dev-services.com/vic/master-dev-latest/lo8awreh23498sf/full/| Software that is for developer robots |
+|http://ota.global.anki-dev-services.com/vic/master-userdev/lo8awreh23498sf/full/|  |
+|http://ota.global.anki-dev-services.com/vic/rc-dev/lo8awreh23498sf/full/|  |
 
 ### Unlock software for engineering units
 
