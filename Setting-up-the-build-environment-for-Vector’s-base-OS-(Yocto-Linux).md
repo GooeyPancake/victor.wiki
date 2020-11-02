@@ -15,6 +15,7 @@ Your options are:
 1. You already use Ubuntu 16.04, so you don’t need this (skip to the next section)
 2. You want to install it on a VirtualBox on your computer:
    * Follow the instructions here to set up the basics  https://medium.com/@tushar0618/install-ubuntu-16-04-lts-on-virtual-box-desktop-version-30dc6f1958d0
+   * Double the size of the harddrive though!
    * As part of this you will need the "ISO" file for the Ubuntu OS.  Select your particular version of Ubuntu and download the ISO from here: https://releases.ubuntu.com/16.04/
 
 3. You want to install it on your Raspberry Pi or on something else.  (You’ll have to let us know what those instructions are!)
