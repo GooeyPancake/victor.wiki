@@ -37,8 +37,8 @@ We'll  use a docker image (vaddio/yocto-16.04) to preinstall Yocto dependencies
 Now that Docker and Yocto are installed, we need to install the source code specific for Vector:
 ```shell
     sudo chmod 0777 . 
-    sudo su buildusercurl
-    https://anki-vic-pubfiles.anki.com/license/prod/1.0.0/licences/OStarball.v160.tgz | tar -xz
+    sudo su builduser
+    curl https://anki-vic-pubfiles.anki.com/license/prod/1.0.0/licences/OStarball.v160.tgz | tar -xz
 ```
 
 ## Perform a test build
