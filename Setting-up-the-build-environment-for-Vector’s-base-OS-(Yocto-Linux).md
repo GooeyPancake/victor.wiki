@@ -44,7 +44,8 @@ Now that Docker and Yocto are installed, we need to install the source code spec
 ## Perform a test build
 Finally, it's time to perform a test build.  This will run a **long** time:
 ```
-    cd opensource/pokysource build/conf/set_bb_env.sh
+    cd opensource/pokysource
+    build/conf/set_bb_env.sh
     build-victor-robot-image
 ```
 
