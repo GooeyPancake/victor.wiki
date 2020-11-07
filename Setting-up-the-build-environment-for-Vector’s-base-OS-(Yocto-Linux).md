@@ -36,17 +36,14 @@ We'll  use a docker image (vaddio/yocto-16.04) to preinstall Yocto dependencies
 ## Install the base OS source code
 Now that Docker and Yocto are installed, we need to install the source code specific for Vector:
 ```shell
-    sudo chmod 0777 . 
-    sudo su builduser
+    sudo chmod 0777 .  && sudo su builduser
     curl https://anki-vic-pubfiles.anki.com/license/prod/1.0.0/licences/OStarball.v160.tgz | tar -xz
 ```
 
 ## Perform a test build
 Finally, it's time to perform a test build.  This will run a **long** time:
 ```
-    cd opensource/poky
-    source build/conf/set_bb_env.sh
-    build-victor-robot-image
+    cd opensource/poky && source build/conf/set_bb_env.sh && build-victor-robot-image
 ```
 
 To remove the intermediate files then:
@@ -54,6 +51,7 @@ To remove the intermediate files then:
     buildclean
 ```
 
+The && are used to avoid multiple run commands.  Each run "command creates a new container with the deltas."
 
 ## Credits:
 Information from nammo on discord
